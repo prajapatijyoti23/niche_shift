@@ -1,0 +1,277 @@
+---
+title: "unfilling_Regression_VIP_PD"
+author: "Jyoti Prajapati"
+date: '2023-02-08'
+output: pdf_document
+---
+
+
+```{r, warning=FALSE}
+library(vip)
+library(ggplot2)
+library(caret)
+library(xgboost)
+#install.packages('rpart',dependencies = TRUE)
+#install.packages("rpart",repos="http://cran.rstudio.com/")
+library(rpart)
+library(ranger)
+library(randomForest)
+library(plyr)
+library(readr)
+library(caret)
+library(dplyr)
+library(glmnet)
+library(quantreg)
+library(caret)
+library(rminer)
+library(psych)
+#setwd("D:/ML model comparison")
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+
+
+
+names(data) 
+set.seed(111)
+#x = sample(1:dim(data2)[1],size=dim(data2)[1], replace=FALSE)
+
+
+x = sample(1:dim(data)[1],size=dim(data)[1], replace=FALSE)
+x
+ndata=data[,c(-1,-2,-3)]
+
+```
+
+```{r, warning=FALSE}
+##### Linear regression model
+
+k=length(x)
+mse_test = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  lm.fit = lm(unfilling~., data = train)
+  pred_train_lm = fitted.values(lm.fit)
+  pred_test_lm = predict(lm.fit, newdata = test)
+  mse_test[i] = (pred_test_lm - test$unfilling)^2
+  length(pred_train_lm)
+  length(train$unfilling)
+}
+hist(mse_test, probability=TRUE)
+points(median(mse_test))
+points(median(mse_test), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test), -0.2, col='red', pch="*", cex=2)
+vip(lm.fit)
+
+```
+```{r, warning=FALSE}
+##### Regression Tree
+
+k=length(x)
+mse_test_rtree = numeric(k)
+#mse_train_rtree = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  tree = rpart(unfilling~., data=train)
+  pred_test_rtree = predict(tree, newdata = test)
+  mse_test_rtree[i] = (pred_test_rtree - test$unfilling)^2
+}
+hist(mse_test_rtree, probability=TRUE)
+points(median(mse_test_rtree))
+points(median(mse_test_rtree), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_rtree), -0.2, col='red', pch="*", cex=2)
+vip(tree)
+```
+```{r, warning=FALSE}
+#### Random Forest
+
+k=length(x)
+mse_test_forest = numeric(k)
+#mse_train_forest = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  set.seed(101)
+  forest = ranger(unfilling~., data=train, importance = "impurity", respect.unordered.factors=TRUE, write.forest=TRUE)
+  pred_test_forest = predict(forest, data = test)
+  mse_test_forest[i] = (pred_test_forest$predictions - test$unfilling)^2
+}
+hist(mse_test_forest, probability=TRUE)
+points(median(mse_test_forest), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_forest), -0.2, col='red', pch="*", cex=2)
+vip(forest, type='garson')
+```
+```{r, warning=FALSE}
+#### Gradient Boosting Machine
+
+k=length(x)
+mse_test_gbm = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  print(t)
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  set.seed(101)
+  ctrl = trainControl(method='cv',number=10)
+  xgb.grid = expand.grid(nrounds=c(50,1000),
+                       lambda = 0.0001,
+                       alpha = 0.001,
+                       eta = 0.01
+                       )
+
+      
+  gbm = train(unfilling~., data = train, method = "xgbLinear", tuneGrid = xgb.grid,
+            trControl = ctrl)
+  pred_test_gbm = predict(gbm, test)
+  mse_test_gbm[i] = (pred_test_gbm - test$unfilling)^2
+}
+hist(mse_test_gbm, probability=TRUE)
+points(median(mse_test_gbm), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_gbm), -0.2, col='red', pch="*", cex=2)
+vip(gbm)
+```
+```{r, warning=FALSE}
+#### Neural Network
+
+library(nnet)
+k=length(x)
+mse_test_nn = numeric(k)
+a=1
+
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  set.seed(101)
+  nn <- nnet(unfilling~., data=train, size=7, decay=0.1, lineout=TRUE)
+  pred_test_nn = predict(nn, newdata = test)
+  mse_test_nn[i] = (pred_test_nn - data.matrix(test$unfilling))^2
+}
+hist(mse_test_nn, probability=TRUE)
+points(median(mse_test_nn), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_nn), -0.2, col='red', pch="*", cex=2)
+vip(nn, type='garson')
+```
+```{r, warning=FALSE}
+##### Multivariate Adaptive Regression Splines
+
+library(earth)
+k=length(x)
+mse_test_mars = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  set.seed(101)
+  lambdas=0.01
+  mars = earth(unfilling~., data=train)
+  pred_test_mars = predict(mars, newdata = test)
+  mse_test_mars[i] = (pred_test_mars[1] - data.matrix(test$unfilling))^2
+}
+hist(mse_test_mars, probability=TRUE)
+points(median(mse_test_mars), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_mars), -0.2, col='red', pch="*", cex=2)
+vip(mars, type = "gcv", num_features = 10)
+
+```
+```{r, warning=FALSE}
+#### Support Vector Regression
+
+library(e1071)
+k=length(x)
+mse_test_svm = numeric(k)
+a=1
+for (i in 1:k){
+  t=i
+  train = ndata[x[x[-t]],]
+  test = ndata[x[x[t]],]
+  lambdas=0.01
+  library(rminer)
+  library(caret)
+  
+  svm = train(unfilling~., data=train, method = "svmLinear")
+  pred_test_svm = predict(svm, test)
+  mse_test_svm[i] = (pred_test_svm - data.matrix(test$unfilling))^2
+}
+hist(mse_test_svm, probability=TRUE)
+points(median(mse_test_svm), -0.2, col='blue', pch="*", cex=2)
+points(mean(mse_test_svm), -0.2, col='red', pch="*", cex=2)
+
+vip(svm, type='garson')
+```
+
+```{r, warning=FALSE}
+vip(svm)
+```
+
+```{r, warning=FALSE}
+mse_data = data.frame(Linear = mse_test, SVM=mse_test_svm, MARS = mse_test_mars,NeuralNetwork = mse_test_nn, GBM = mse_test_gbm,
+RForest = mse_test_forest, Rtree = mse_test_rtree)
+write.csv(mse_data,'unfilling_mse.csv',row.names = FALSE)
+colMeans(mse_data)
+mse = stack(mse_data)
+names(mse) = c('MSE', 'models')
+```
+```{r, warning=FALSE}
+library(ggplot2)
+library(dplyr)
+mse1=group_by(mse, models)%>%
+  summarise(mean =mean(MSE),
+            sd=sd(MSE))
+write.csv(mse1,'mse_exp.csv')
+p=ggplot(data = mse1, aes(x=models, y=mean)) + 
+geom_point()+theme(text=element_text(),
+          title=element_text(color="black",size=14),
+          axis.text = element_text(color="black",size=14),
+          axis.title = element_text(color="black",size=14),
+          panel.grid=element_line(color="grey75"),
+          axis.line=element_blank(),
+          plot.background=element_rect(fill="white",color="white"),
+          panel.background=element_rect(fill="white"),
+          panel.border = element_rect(colour = "black", fill = NA,size=0.59),
+          axis.text.x = element_text(angle=60,vjust=0.5,hjust=0.5))+
+  ggtitle("Comparison of Test MSE for unfilling") +
+  ylab("Mean Squared Error") + xlab("Models") + ylim(0.9,2)
+p
+jpeg('MSEunfilling.jpeg', width=480, height=480, res=100, pointsize = 15, quality = 250)
+p
+dev.off()
+names(sort(colMeans(mse_data)))[1]
+
+```
+
+```{r, warning=FALSE}
+jpeg('VIPunfilling.jpeg', width=480, height=480, res=100, pointsize = 15, quality = 250)
+  
+vip(svm, type='garson')+theme(text=element_text(),
+                                 title=element_text(color="black",size=13),
+                                 axis.text = element_text(color="black",size=11),
+                                 axis.title = element_text(color="black",size=13),
+                                 panel.grid=element_line(color="grey75"),
+                                 axis.line=element_blank(),
+                                 plot.background=element_rect(fill="white",color="white"),
+                                 panel.background=element_rect(fill="white"),
+                                 panel.border = element_rect(colour = "black", fill = NA,size=0.59))+ggtitle("Variable Importance")+ scale_y_continuous(label=scales::percent_format(scale = 1))
+dev.off()
+```
+
+

@@ -1,0 +1,475 @@
+---
+title: "Untitled"
+author: "Jyoti Prajapati"
+date: "2023-11-18"
+output: html_document
+---
+
+```{r, warning=FALSE}
+model1 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+MRT ~ Growth.Habit + Native_n + Naturalized_n + Habitat + Uses + 
+Seed.Weight + Plant.height + SLA + Introduction.pathways + Duration
+Introduction.pathways ~ Growth.Habit + Native_n + Naturalized_n + Habitat + Uses + Seed.Weight + Plant.height + SLA + Duration
+Native_n ~ Growth.Habit + Seed.Weight + Plant.height + SLA + Habitat + Uses + Duration
+Naturalized_n ~ Native_n + Seed.Weight + Plant.height + SLA + Habitat + Growth.Habit + Uses + Duration
+Habitat ~ Native_n + Naturalized_n + Uses + SLA + Growth.Habit +Duration
+Uses ~ Native_n + Naturalized_n + Habitat + Growth.Habit + MRT + Introduction.pathways + Duration
+
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit1 <- sem(model1 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit1)#, fit.measures=T, standardized=T, rsquare=T)
+M1=fitMeasures(fit1, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M1
+parameters = parameterestimates(fit1)
+std=standardizedSolution(fit1)
+
+```
+```{r, warning=FALSE}
+model2 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+MRT ~ Growth.Habit + Duration
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+Native_n ~ Seed.Weight + Plant.height + SLA
+Naturalized_n ~ Seed.Weight + Plant.height + SLA
+Habitat ~ SLA
+
+
+MRT ~ Native_n + Naturalized_n + Habitat
+Introduction.pathways ~ Native_n + Naturalized_n + Habitat
+Native_n ~ Habitat
+Naturalized_n ~ Native_n + Habitat
+Habitat ~ Native_n + Naturalized_n
+Uses ~ Native_n + Naturalized_n
+
+MRT ~ Uses + Introduction.pathways
+Introduction.pathways ~ Uses 
+
+Naturalized_n ~ Uses
+Habitat ~ Uses
+Uses ~ Introduction.pathways + MRT
+
+
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit2 <- sem(model2 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit2)#, fit.measures=T, standardized=T, rsquare=T)
+M2=fitMeasures(fit2, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M2
+parameters = parameterestimates(fit2)
+std=standardizedSolution(fit2)
+
+
+```
+
+```{r, warning=FALSE}
+model3 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+MRT ~ Growth.Habit + Duration
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+Native_n ~ Seed.Weight + Plant.height + SLA
+Naturalized_n ~ Seed.Weight + Plant.height + SLA
+Habitat ~ SLA
+
+
+MRT ~ Native_n + Naturalized_n + Habitat
+Introduction.pathways ~ Native_n + Naturalized_n + Habitat
+Native_n ~ Habitat
+Naturalized_n ~ Habitat
+Habitat ~ Native_n + Naturalized_n
+Uses ~ Native_n + Naturalized_n
+
+MRT ~ Uses + Introduction.pathways
+Introduction.pathways ~ Uses 
+
+Naturalized_n ~ Uses
+Habitat ~ Uses
+Uses ~ Introduction.pathways + MRT
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit3 <- sem(model3 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit3)#, fit.measures=T, standardized=T, rsquare=T)
+M3=fitMeasures(fit3, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M3
+parameters = parameterestimates(fit3)
+std=standardizedSolution(fit3)
+
+```
+
+```{r, warning=FALSE}
+model4 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+MRT ~ Growth.Habit + Duration
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+Native_n ~ Seed.Weight + Plant.height + SLA
+Naturalized_n ~ Seed.Weight + Plant.height + SLA
+Habitat ~ SLA
+
+
+MRT ~ Native_n + Naturalized_n + Habitat
+Introduction.pathways ~ Native_n + Naturalized_n + Habitat
+
+Naturalized_n ~ Habitat
+Habitat ~ Native_n + Naturalized_n
+Uses ~ Native_n + Naturalized_n
+
+MRT ~ Uses + Introduction.pathways
+Introduction.pathways ~ Uses 
+
+Naturalized_n ~ Uses
+Habitat ~ Uses
+Uses ~ Introduction.pathways + MRT
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit4 <- sem(model4 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit4)#, fit.measures=T, standardized=T, rsquare=T)
+M4=fitMeasures(fit4, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M4
+parameters = parameterestimates(fit4)
+std=standardizedSolution(fit4)
+
+```
+
+
+```{r, warning=FALSE}
+model5 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+MRT ~ Growth.Habit + Duration
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+Native_n ~ Seed.Weight + Plant.height + SLA
+Naturalized_n ~ Plant.height + SLA
+Habitat ~ SLA
+
+
+MRT ~ Native_n + Naturalized_n + Habitat
+Introduction.pathways ~ Native_n + Naturalized_n + Habitat
+
+Naturalized_n ~ Habitat
+Habitat ~ Native_n
+Uses ~ Native_n + Naturalized_n
+
+MRT ~ Uses + Introduction.pathways
+Introduction.pathways ~ Uses 
+
+Naturalized_n ~ Uses
+Habitat ~ Uses
+Uses ~ Introduction.pathways
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit5 <- sem(model5 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit5)#, fit.measures=T, standardized=T, rsquare=T)
+M5=fitMeasures(fit5, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M5
+parameters = parameterestimates(fit5)
+std=standardizedSolution(fit5)
+
+```
+```{r, warning=FALSE}
+model6 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+
+Naturalized_n ~ Plant.height + SLA
+Habitat ~ SLA
+
+
+MRT ~ Native_n + Naturalized_n
+Introduction.pathways ~ Native_n + Habitat
+
+Naturalized_n ~ Habitat
+
+Uses ~ Native_n + Habitat
+Naturalized_n ~ Uses
+Uses ~ Introduction.pathways
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit6 <- sem(model6 , data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit6)#, fit.measures=T, standardized=T, rsquare=T)
+M6=fitMeasures(fit6, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M6
+parameters = parameterestimates(fit6)
+std=standardizedSolution(fit6)
+
+```
+```{r, warning=FALSE}
+model7 <- '
+expansion~Growth.Habit + Seed.Weight + Plant.height + SLA + Native_n + Naturalized_n + Uses + Introduction.pathways + MRT + Habitat + Duration
+
+
+Introduction.pathways ~ Growth.Habit + Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ Growth.Habit + Duration
+
+MRT ~ Seed.Weight + Plant.height + SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+
+Naturalized_n ~ Plant.height + SLA
+Habitat ~ SLA
+
+
+
+Introduction.pathways ~ Native_n + Habitat
+
+
+Uses ~ Native_n + Habitat
+Naturalized_n ~ Uses
+Uses ~ Introduction.pathways
+MRT ~ Native_n + Naturalized_n
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+#setwd('D:/Mediation analysis')
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit7 <- sem(model7, data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit7)#, fit.measures=T, standardized=T, rsquare=T)
+M7=fitMeasures(fit7, c("cfi","tli","rmsea","srmr","chisq", "df", "pvalue"))
+M7
+parameters = parameterestimates(fit7)
+std=standardizedSolution(fit7)
+
+```
+
+
+```{r, warning=FALSE}
+
+measures = round(rbind(M1, M2, M3, M4, M5, M6, M7),3)
+measures
+write.csv(measures,'measures_expansion.csv')
+```
+
+```{r, warning=FALSE}
+lrt=lavaan::lavTestLRT(fit1, fit2, fit3, fit4, fit5, fit6, fit7) 
+lrt
+write.csv(lrt,'lrttest_expansion.csv')
+#library(lavaanPlot)
+#lavaanPlot(name = "model9",fit9, coefs = TRUE)
+```
+
+```{r, warning=FALSE}
+model7 <- '
+expansion~z1*Growth.Habit + z2*Seed.Weight + z3*Plant.height + z4*SLA + z5*Native_n + z6*Naturalized_n + z7*Uses + z8*Introduction.pathways + z9*MRT + z10*Habitat + z11*Duration
+Introduction.pathways ~ Growth.Habit + a1*Duration
+Native_n ~ Growth.Habit + Duration
+Naturalized_n ~ Growth.Habit + a2*Duration
+Habitat ~ Growth.Habit +Duration
+Uses ~ a3*Growth.Habit + Duration
+MRT ~ a4*Seed.Weight + Plant.height + a5*SLA
+Introduction.pathways ~ Seed.Weight + Plant.height + SLA
+Naturalized_n ~ Plant.height + SLA
+Habitat ~ SLA
+Introduction.pathways ~ Native_n + Habitat
+Uses ~ Native_n + a6*Habitat
+Naturalized_n ~ a7*Uses
+Uses ~ a8*Introduction.pathways
+MRT ~ a9*Native_n + a10*Naturalized_n
+## direct effect
+dir.Natu := z6
+
+## Specific indirect effect
+Dur.IP := a1*z8
+Dur.Natu := a2*z6
+Gh.Uses := a3*z7
+SW.MRT := a4*z9
+SLA.MRT := a5*z9
+Habit.Uses := a6*z7
+Uses.Natu := a7*z6
+IP.Uses := a8*z7
+Nat.MRT := a9*z9
+Natu.MRT := a10*z9
+
+
+Dur.IP.Uses := a1*a8*z7
+Dur.IP.Uses.Natu := a1*a8*a7*z6
+Gh.Uses.Natu := a3*a7*z6
+Habit.Uses.Natu := a6*a7*z6
+IP.Uses.Natu := a8*a7*z6
+
+## Total indirect effect
+Dur := a1*z8 + a2*z6 + a1*a8*z7 + a1*a8*a7*z6
+Gh := a3*z7 + a3*a7*z6
+Habit := a6*z7 + a6*a7*z6
+IP := a8*z7 + a8*a7*z6
+Uses := a7*z6
+
+
+## Total effect
+tot.Dur := a1*z8 + a2*z6 + a1*a8*z7 + a1*a8*a7*z6 + z11
+tot.Gh := a3*z7 + a3*a7*z6 + z1
+tot.Habit := a6*z7 + a6*a7*z6 + z10
+tot.Uses := a7*z6 + z7
+tot.IP := a8*z7 + a8*a7*z6 + z8
+
+'
+library(mvtnorm)
+library(lavaan)
+library(psych)
+
+data2 = read.csv('coue_analysis.csv')
+data2 = data2[,c(-1,-2)]
+ndata=data2[,c(1:4,29:39)]
+
+data=ndata
+names(data)
+names(data) <- c("species","expansion","stability","unfilling","Growth.Habit",
+                 "Duration","Plant.height","Seed.Weight","SLA","Introduction.pathways","MRT",
+                 "Native_n","Naturalized_n","Habitat","Uses")
+data[c(2,3,4,7:9,11:15)]=scale(data[c(2,3,4,7:9,11:15)])
+data$Growth.Habit = ifelse(data$Growth.Habit=='Herb',0,(ifelse(data$Growth.Habit=='Shrub',1,ifelse(data$Growth.Habit=='Vine',2,ifelse(data$Growth.Habit=='Tree',3,4)))))
+data$Duration = ifelse(data$Duration=='Annual',0,1)
+fit7 <- sem(model7, data = data, estimator='ML',zero.cell.warn=TRUE)
+summary(fit7)#, fit.measures=T, standardized=T, rsquare=T)
+
+parameters = parameterestimates(fit7)
+std=standardizedSolution(fit7)
+
+parameters = parameterestimates(fit7)
+write.csv(parameters,'parameters_expansion.csv')
+std=standardizedSolution(fit7)
+write.csv(std,'stdparameters_expansion.csv')
+```

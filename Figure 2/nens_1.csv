@@ -1,0 +1,136 @@
+variable,variable1,condition,species,variable2
+Duration,Perennial,NENS,25,Duration_Perennial
+Duration,Perennial,NSNS,14,Duration_Perennial
+Duration,Perennial,NSS,16,Duration_Perennial
+Duration,Annual,NENS,16,Duration_Annual
+Duration,Annual,NSNS,14,Duration_Annual
+Duration,Annual,NSS,16,Duration_Annual
+Growth form,Tree,NENS,4,Growth form_Tree
+Growth form,Tree,NSNS,0,Growth form_Tree
+Growth form,Tree,NSS,1,Growth form_Tree
+Growth form,Shrub,NENS,7,Growth form_Shrub
+Growth form,Shrub,NSNS,3,Growth form_Shrub
+Growth form,Shrub,NSS,2,Growth form_Shrub
+Growth form,Herb,NENS,23,Growth form_Herb
+Growth form,Herb,NSNS,21,Growth form_Herb
+Growth form,Herb,NSS,26,Growth form_Herb
+Growth form,Vine,NENS,5,Growth form_Vine
+Growth form,Vine,NSNS,3,Growth form_Vine
+Growth form,Vine,NSS,3,Growth form_Vine
+Growth form,Graminoid,NENS,2,Growth form_Graminoid
+Growth form,Graminoid,NSNS,1,Growth form_Graminoid
+Growth form,Graminoid,NSS,0,Growth form_Graminoid
+Habitat,Terrestrial (Managed),NENS,121,Habitat_Terrestrial (Managed)
+Habitat,Terrestrial (Managed),NSNS,83,Habitat_Terrestrial (Managed)
+Habitat,Terrestrial (Managed),NSS,99,Habitat_Terrestrial (Managed)
+Habitat,Terrestrial (Natural),NENS,74,Habitat_Terrestrial (Natural)
+Habitat,Terrestrial (Natural),NSNS,47,Habitat_Terrestrial (Natural)
+Habitat,Terrestrial (Natural),NSS,60,Habitat_Terrestrial (Natural)
+Habitat,Littoral,NENS,21,Habitat_Littoral
+Habitat,Littoral,NSNS,8,Habitat_Littoral
+Habitat,Littoral,NSS,10,Habitat_Littoral
+Habitat,Freshwater,NENS,17,Habitat_Freshwater
+Habitat,Freshwater,NSNS,7,Habitat_Freshwater
+Habitat,Freshwater,NSS,0,Habitat_Freshwater
+Habitat,Brackish,NENS,2,Habitat_Brackish
+Habitat,Brackish,NSNS,0,Habitat_Brackish
+Habitat,Brackish,NSS,0,Habitat_Brackish
+Introduction pathways,Escape from confinement,NENS,25,Introduction pathways_Escape from confinement
+Introduction pathways,Escape from confinement,NSNS,15,Introduction pathways_Escape from confinement
+Introduction pathways,Escape from confinement,NSS,13,Introduction pathways_Escape from confinement
+Introduction pathways,Transport contaminant,NENS,16,Introduction pathways_Transport contaminant
+Introduction pathways,Transport contaminant,NSNS,10,Introduction pathways_Transport contaminant
+Introduction pathways,Transport contaminant,NSS,12,Introduction pathways_Transport contaminant
+Introduction pathways,Transport stowaway,NENS,10,Introduction pathways_Transport stowaway
+Introduction pathways,Transport stowaway,NSNS,9,Introduction pathways_Transport stowaway
+Introduction pathways,Transport stowaway,NSS,5,Introduction pathways_Transport stowaway
+Introduction pathways,Release in nature,NENS,7,Introduction pathways_Release in nature
+Introduction pathways,Release in nature,NSNS,4,Introduction pathways_Release in nature
+Introduction pathways,Release in nature,NSS,11,Introduction pathways_Release in nature
+Native,Australasia,NENS,0,Native_Australasia
+Native,Australasia,NSNS,2,Native_Australasia
+Native,Australasia,NSS,3,Native_Australasia
+Native,Southern America,NENS,153,Native_Southern America
+Native,Southern America,NSNS,79,Native_Southern America
+Native,Southern America,NSS,90,Native_Southern America
+Native,Asia-Tropical,NENS,8,Native_Asia-Tropical
+Native,Asia-Tropical,NSNS,9,Native_Asia-Tropical
+Native,Asia-Tropical,NSS,14,Native_Asia-Tropical
+Native,Africa,NENS,23,Native_Africa
+Native,Africa,NSNS,27,Native_Africa
+Native,Africa,NSS,24,Native_Africa
+Native,Asia-Temperate,NENS,20,Native_Asia-Temperate
+Native,Asia-Temperate,NSNS,7,Native_Asia-Temperate
+Native,Asia-Temperate,NSS,47,Native_Asia-Temperate
+Native,Europe,NENS,11,Native_Europe
+Native,Europe,NSNS,0,Native_Europe
+Native,Europe,NSS,27,Native_Europe
+Native,Northern America,NENS,66,Native_Northern America
+Native,Northern America,NSNS,26,Native_Northern America
+Native,Northern America,NSS,43,Native_Northern America
+Native,Pacific,NENS,2,Native_Pacific
+Native,Pacific,NSNS,0,Native_Pacific
+Native,Pacific,NSS,4,Native_Pacific
+Naturalized,Africa,NENS,817,Naturalized_Africa
+Naturalized,Africa,NSNS,488,Naturalized_Africa
+Naturalized,Africa,NSS,735,Naturalized_Africa
+Naturalized,Australasia,NENS,622,Naturalized_Australasia
+Naturalized,Australasia,NSNS,306,Naturalized_Australasia
+Naturalized,Australasia,NSS,701,Naturalized_Australasia
+Naturalized,Southern America,NENS,454,Naturalized_Southern America
+Naturalized,Southern America,NSNS,314,Naturalized_Southern America
+Naturalized,Southern America,NSS,487,Naturalized_Southern America
+Naturalized,Asia-Temperate,NENS,509,Naturalized_Asia-Temperate
+Naturalized,Asia-Temperate,NSNS,289,Naturalized_Asia-Temperate
+Naturalized,Asia-Temperate,NSS,422,Naturalized_Asia-Temperate
+Naturalized,Europe,NENS,192,Naturalized_Europe
+Naturalized,Europe,NSNS,41,Naturalized_Europe
+Naturalized,Europe,NSS,244,Naturalized_Europe
+Naturalized,Asia-Tropical,NENS,915,Naturalized_Asia-Tropical
+Naturalized,Asia-Tropical,NSNS,658,Naturalized_Asia-Tropical
+Naturalized,Asia-Tropical,NSS,641,Naturalized_Asia-Tropical
+Naturalized,Northern America,NENS,706,Naturalized_Northern America
+Naturalized,Northern America,NSNS,403,Naturalized_Northern America
+Naturalized,Northern America,NSS,671,Naturalized_Northern America
+Naturalized,Pacific,NENS,416,Naturalized_Pacific
+Naturalized,Pacific,NSNS,243,Naturalized_Pacific
+Naturalized,Pacific,NSS,264,Naturalized_Pacific
+Naturalized,Antarctic,NENS,12,Naturalized_Antarctic
+Naturalized,Antarctic,NSNS,0,Naturalized_Antarctic
+Naturalized,Antarctic,NSS,9,Naturalized_Antarctic
+Uses,Bee Plants,NENS,6,Uses_Bee Plants
+Uses,Bee Plants,NSNS,0,Uses_Bee Plants
+Uses,Bee Plants,NSS,3,Uses_Bee Plants
+Uses,Materials,NENS,32,Uses_Materials
+Uses,Materials,NSNS,8,Uses_Materials
+Uses,Materials,NSS,19,Uses_Materials
+Uses,Fuels,NENS,9,Uses_Fuels
+Uses,Fuels,NSNS,1,Uses_Fuels
+Uses,Fuels,NSS,1,Uses_Fuels
+Uses,Environmental Uses,NENS,74,Uses_Environmental Uses
+Uses,Environmental Uses,NSNS,36,Uses_Environmental Uses
+Uses,Environmental Uses,NSS,27,Uses_Environmental Uses
+Uses,Food Additives,NENS,2,Uses_Food Additives
+Uses,Food Additives,NSNS,1,Uses_Food Additives
+Uses,Food Additives,NSS,5,Uses_Food Additives
+Uses,Animal Food,NENS,18,Uses_Animal Food
+Uses,Animal Food,NSNS,5,Uses_Animal Food
+Uses,Animal Food,NSS,2,Uses_Animal Food
+Uses,Medicine,NENS,37,Uses_Medicine
+Uses,Medicine,NSNS,21,Uses_Medicine
+Uses,Medicine,NSS,27,Uses_Medicine
+Uses,Food,NENS,9,Uses_Food
+Uses,Food,NSNS,5,Uses_Food
+Uses,Food,NSS,9,Uses_Food
+Uses,Vertebrate Poison,NENS,10,Uses_Vertebrate Poison
+Uses,Vertebrate Poison,NSNS,1,Uses_Vertebrate Poison
+Uses,Vertebrate Poison,NSS,6,Uses_Vertebrate Poison
+Uses,Gene Source,NENS,1,Uses_Gene Source
+Uses,Gene Source,NSNS,0,Uses_Gene Source
+Uses,Gene Source,NSS,2,Uses_Gene Source
+Uses,Social Use,NENS,3,Uses_Social Use
+Uses,Social Use,NSNS,1,Uses_Social Use
+Uses,Social Use,NSS,1,Uses_Social Use
+Uses,Invertebrate Food,NENS,2,Uses_Invertebrate Food
+Uses,Invertebrate Food,NSNS,0,Uses_Invertebrate Food
+Uses,Invertebrate Food,NSS,1,Uses_Invertebrate Food
